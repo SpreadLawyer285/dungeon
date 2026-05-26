@@ -7,8 +7,14 @@ body{
   margin: 0;
   padding: 0;
   width: 100%;
+  overflow-x: hidden;
 }
 
 h1, h2, h3, h4, h5, h6 {
-  font-family: 'Gravitas One', cursive;
+  font-family: 'Times New Roman', Times, serif;
+}
+
+#hero_background {
+  background: url('/images/magnific__labyrinth-from-above__14936.png') no-repeat center center fixed;
+  background-size: cover;
 }

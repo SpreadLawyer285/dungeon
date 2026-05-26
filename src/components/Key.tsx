@@ -37,7 +37,7 @@ export default function Key() {
   useFrame((state) => {
     if (!ref.current) return;
 
-    ref.current.rotation.y += 0.01;
+    ref.current.rotation.y += 0.004;
 
     ref.current.position.y = Math.sin(state.clock.elapsedTime * 2) * 0.1;
   });
