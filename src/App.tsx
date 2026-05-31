@@ -50,18 +50,20 @@ export default function App() {
     },
   };
 
-  const contentProps: ContentProps[] = language === "hu"
+  const contentProps: ContentProps[] =
+  language === "hu"
     ? [
         {
           title: "A játék célja",
           content:
-            "A játékos feladata a labirintusban található összes kincses terem felfedezése, majd valamelyik kijáraton keresztül a kijutás. A játék időre is játszható, így fontos a gyors és hatékony tájékozódás.",
+            "A játékos feladata a labirintusban található összes kincses terem felfedezése, majd valamelyik kijáraton keresztül a kijutás. A játék időre is játszható, így fontos a gyors és hatékony tájékozódás. A labirintus bejárása során folyamatosan figyelni kell a járatok irányára és a lehetséges mozgási útvonalakra, mivel csak a járatokon belül lehet haladni.",
           background:
             "url('/images/magnific__golden-coin-only-black-background__72774.png') no-repeat center / cover",
         },
         {
           title: "Labirintus térkép betöltése",
-          content: "A pálya egy szöveges fájlban található...",
+          content:
+            "A pálya egy szöveges fájlban található, amely egy m*n karakterből álló rácsot határoz meg. A program induláskor betölti ezt a fájlt, amely tartalmazza a labirintus szerkezetét. A felhasználónak lehetősége van kiválasztani a betöltendő térképfájlt is. A térkép alapját különböző karakterek adják, amelyek a járatokat és termeket jelölik.",
           picture:
             "/images/magnific__blurry-picture-of-a-dungeon-map__72772.png",
           codePicture: "/images/map_generator.png",
@@ -70,70 +72,71 @@ export default function App() {
         {
           title: "Mozgás WASD billentyűkkel",
           content:
-            "A játékos irányítása billentyűzetről történik. A W északra, A nyugatra, S délre, D keletre mozgat.",
+            "A játékos irányítása billentyűzetről történik. A W billentyű északra, az A nyugatra, az S délre, a D pedig keletre mozgatja a karaktert. A program minden lépésnél kijelzi, hogy az adott pozícióból milyen irányokba lehet továbbhaladni, figyelembe véve a járatok szerkezetét és csatlakozásait.",
           picture: "/images/magnific__controller__72775.png",
           codePicture: "/images/move.png",
-          background: "rgba(0,0,0,0.8)",
+          background: "rgba(0, 0, 0, 0.8)",
         },
         {
           title: "Fedett térképes játékmód",
           content:
-            "A játékos kezdetben nem látja a teljes pályát, csak a bejárt területeket.",
+            "Ebben a módban a játékos induláskor nem látja a teljes labirintust. A térkép csak azon részei jelennek meg, amelyeket már korábban bejárt. Ez jelentősen növeli a játék nehézségét, mivel a tájékozódás korlátozott információk alapján történik.",
           background:
             "url('/images/magnific__covered-dungeon-map-just-a-part-of-it-discovered__72776.png') no-repeat center / cover",
         },
         {
           title: "Térképszerkesztő program",
           content:
-            "A rendszerhez külön labirintus szerkesztő is tartozik új pályák készítéséhez.",
+            "A rendszerhez külön térképszerkesztő program is tartozik, amely lehetővé teszi új labirintusok létrehozását, meglévő pályák módosítását és mentését. A szerkesztő segít a konzisztens pályák létrehozásában, és biztosítja, hogy a térkép teljesíthető legyen.",
           picture:
             "/images/magnific_map-designer-cursor-over-_jS8qORYLD0.png",
           codePicture: "/images/map_editor.png",
-          background: "rgba(0,0,0,0.8)",
+          background: "rgba(0, 0, 0, 0.8)",
         },
         {
           title: "Játék vége",
           content:
-            "A játék akkor ér véget, amikor minden kincses terem megvan és a játékos kijut.",
+            "A játék akkor ér véget, amikor a játékos az összes kincses termet felfedezte, majd sikeresen kijutott a labirintusból valamelyik kijáraton keresztül. A cél teljesítése feltétele a pálya bejárása és a kijutás megtalálása.",
           background:
             "url('/images/magnific_victory-title-after-escap_xgoHOGmjfW.png') no-repeat center / cover",
         },
       ]
-    : [
+        : [
         {
           title: "Game Objective",
           content:
-            "The player must explore all treasure rooms in the maze and escape through an exit. The game can also be played against time.",
+            "The player's task is to explore all treasure rooms inside the maze and escape through one of the exits. The game can also be played against time, requiring fast and efficient navigation. Players must carefully follow corridor directions, as movement is only possible within valid paths.",
           background:
             "url('/images/magnific__golden-coin-only-black-background__72774.png') no-repeat center / cover",
         },
         {
           title: "Loading the Maze Map",
-          content: "The map is stored in a text file...",
+          content:
+            "The maze is defined by a text file consisting of an m×n character grid. At startup, the program loads this file, which contains the full structure of the labyrinth. The user can also select which map file to load. Different characters represent corridors and rooms within the maze.",
           picture:
             "/images/magnific__blurry-picture-of-a-dungeon-map__72772.png",
           codePicture: "/images/map_generator.png",
           background: "rgba(0,0,0,0.8)",
         },
         {
-          title: "Movement with WASD",
+          title: "Movement with WASD Keys",
           content:
-            "The player is controlled with keyboard: W up, A left, S down, D right.",
+            "The player is controlled using the keyboard. W moves north, A west, S south, and D east. At every step, the program displays possible movement directions based on the corridor structure and valid connections.",
           picture: "/images/magnific__controller__72775.png",
           codePicture: "/images/move.png",
-          background: "rgba(0,0,0,0.8)",
+          background: "rgba(0, 0, 0, 0.8)",
         },
         {
           title: "Fog of War Mode",
           content:
-            "Only previously explored areas are visible to the player.",
+            "In this mode the player does not see the entire map at the beginning. Only previously visited areas become visible, significantly increasing difficulty as navigation relies on limited information.",
           background:
             "url('/images/magnific__covered-dungeon-map-just-a-part-of-it-discovered__72776.png') no-repeat center / cover",
         },
         {
           title: "Map Editor",
           content:
-            "A built-in editor allows creating and modifying maze maps.",
+            "A dedicated map editor is available for creating new mazes and modifying existing ones. It helps ensure consistency and guarantees that generated maps remain solvable.",
           picture:
             "/images/magnific_map-designer-cursor-over-_jS8qORYLD0.png",
           codePicture: "/images/map_editor.png",
@@ -142,7 +145,7 @@ export default function App() {
         {
           title: "Game Over",
           content:
-            "The game ends when all treasure rooms are found and the player escapes.",
+            "The game ends when the player has discovered all treasure rooms and successfully exits the maze through one of the available exits. Completion requires full exploration and successful escape.",
           background:
             "url('/images/magnific_victory-title-after-escap_xgoHOGmjfW.png') no-repeat center / cover",
         },
