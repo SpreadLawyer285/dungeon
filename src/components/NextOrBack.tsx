@@ -1,4 +1,3 @@
-import React from "react";
 import type { ButtonProps } from "../App";
 
 const NextOrBack = (props: ButtonProps) => {
@@ -9,7 +8,7 @@ const NextOrBack = (props: ButtonProps) => {
         className={`
           absolute z-50 right-6
           ${
-            props.text.toLowerCase() === "vissza"
+            props.text.toLowerCase() === "↑"
               ? "top-4"
               : "bottom-4"
           }

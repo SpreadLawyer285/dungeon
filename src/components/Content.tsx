@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import type { ContentProps } from "../App";
 import NextOrBack from "./NextOrBack";
 
@@ -27,13 +27,11 @@ const Content = (props: ContentProps) => {
     <>
       <div
         className="relative w-screen h-screen overflow-hidden"
-        style={{
-          background: props.background || "transparent",
-        }}
+        style={{ background: props.background || "transparent" }}
       >
         {hasSplitLayout ? (
           <div className="h-full flex">
-            {/* Bal oldal */}
+            {/* BAL OLDAL */}
             <div
               className="relative basis-2/3 flex items-center justify-center bg-cover bg-center"
               style={{
@@ -53,7 +51,7 @@ const Content = (props: ContentProps) => {
               </div>
             </div>
 
-            {/* Jobb oldal */}
+            {/* JOBB OLDAL */}
             <div className="basis-1/3 flex items-center justify-center">
               <div
                 onClick={() => setIsCodeOpen(true)}
@@ -61,7 +59,7 @@ const Content = (props: ContentProps) => {
                   bg-white
                   p-4
                   shadow-2xl
-                  rotate-[10deg]
+                  rotate-10
                   cursor-pointer
                   transition-all
                   duration-300
@@ -72,11 +70,11 @@ const Content = (props: ContentProps) => {
                 <img
                   src={props.codePicture}
                   alt="Code preview"
-                  className="w-[300px] object-contain"
+                  className="w-75 object-contain"
                 />
 
                 <div className="mt-4 text-center text-black font-semibold">
-                  Kattints a nagyításhoz
+                  {props.codePicture ?? "Click to enlarge"}
                 </div>
               </div>
             </div>
@@ -99,7 +97,7 @@ const Content = (props: ContentProps) => {
 
                 <br />
 
-                <p className="text-white text-2xl break-words">
+                <p className="text-white text-2xl wrap-break-words">
                   {props.content}
                 </p>
               </div>
@@ -110,65 +108,43 @@ const Content = (props: ContentProps) => {
         {!isCodeOpen && (
           <>
             <NextOrBack
-              text="Tovább"
-              onClick={() => {
+              text="↓"
+              onClick={() =>
                 window.scrollBy({
                   top: window.innerHeight,
                   behavior: "smooth",
-                });
-              }}
+                })
+              }
             />
 
             <NextOrBack
-              text="Vissza"
-              onClick={() => {
+              text="↑"
+              onClick={() =>
                 window.scrollBy({
                   top: -window.innerHeight,
                   behavior: "smooth",
-                });
-              }}
+                })
+              }
             />
           </>
         )}
       </div>
 
-      {/* Fullscreen polaroid */}
+      {/* FULLSCREEN CODE */}
       {isCodeOpen && (
-        <div className="fixed inset-0 z-[9999] bg-black/80 flex items-center justify-center">
+        <div className="fixed inset-0 z-50 bg-black/80 flex items-center justify-center">
           <button
             onClick={() => setIsCodeOpen(false)}
-            className="
-              absolute
-              top-6
-              right-8
-              text-white
-              text-6xl
-              font-light
-              cursor-pointer
-              hover:scale-110
-              transition
-            "
+            className="absolute top-6 right-8 text-white text-6xl font-light cursor-pointer hover:scale-110 transition"
           >
             ×
           </button>
 
-          <div
-            className="
-              bg-white
-              p-6
-              shadow-2xl
-              rotate-[-3deg]
-              animate-slideUp
-            "
-          >
+          <div className="bg-white p-6 shadow-2xl -rotate-3 animate-slideUp">
             <img
               src={props.codePicture}
               alt="Code"
-              className="
-                max-w-[85vw]
-                max-h-[80vh]
-                object-contain
-              "
+              className="max-w-[85vw] max-h-[80vh] object-contain"
             />
           </div>
         </div>
